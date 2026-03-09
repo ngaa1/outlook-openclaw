@@ -1,0 +1,14 @@
+name: outlook-manager
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    - azure-identity==1.15.0
+    - msgraph-core==1.0.0
+    - openai==1.14.0
+    - python-dotenv==1.0.1
+    - rich==13.7.1
+    - prompt-toolkit==3.0.43
