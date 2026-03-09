@@ -21,11 +21,11 @@ class OutlookAuth:
             print(f"\n正在使用浏览器认证...")
             print(f"客户端ID: {self.config.azure_client_id}")
             
-            # 使用InteractiveBrowserCredential，配置为使用个人Microsoft账户
+            # 使用InteractiveBrowserCredential，使用实际的租户ID
             self.credential = InteractiveBrowserCredential(
                 client_id=self.config.azure_client_id,
-                tenant_id="consumers",  # 使用consumers租户ID，适用于个人Microsoft账户
-                redirect_uri="http://localhost:8400"  # 简单的本地重定向URI
+                tenant_id=self.config.azure_tenant_id,
+                redirect_uri="http://localhost:8400"  # 添加端口号
             )
             
             # 先获取令牌来验证认证
